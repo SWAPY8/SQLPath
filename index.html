@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎓 Placement SQL Master Notes - Topper's Notebook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Sidebar Index & Controls -->
+    <aside class="sidebar no-print">
+      <h2>🎓 SQL placement Notes</h2>
+      
+      <div class="search-box">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search keywords...">
+      </div>
+      
+      <div style="margin-bottom: 15px; display: flex; flex-direction: column; gap: 8px;">
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px;">
+          <input type="checkbox" id="selfTestToggle" style="cursor: pointer;">
+          🧠 Self-Test Mode (Blur Answers)
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px;">
+          <input type="checkbox" id="ruledLineToggle" checked style="cursor: pointer;">
+          📝 Show Ruled Paper Lines
+        </label>
+      </div>
+
+      <nav class="module-list" id="moduleNavList">
+        <!-- Dynamic module checklist will load here -->
+      </nav>
+      
+      <div class="sidebar-actions">
+        <button class="btn btn-primary" id="printBtn">🖨️ Print to A4 PDF</button>
+        <button class="btn btn-success" id="studyModeBtn">💡 Start Study Session</button>
+      </div>
+    </aside>
+
+    <!-- Main Notebook display area -->
+    <main class="notebook-container" id="notebookContainer">
+      <!-- Spiral binder rings on desktop (hidden on print) -->
+      <div class="spiral-binder no-print" id="spiralBinder">
+        <!-- Will be filled in JavaScript -->
+      </div>
+      
+      <!-- Notebook Pages will be rendered here dynamically -->
+      <div id="pagesWrapper" style="width: 100%; display: flex; flex-direction: column; align-items: center;"></div>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
