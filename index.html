@@ -3,52 +3,132 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🎓 Placement SQL Master Notes - Topper's Notebook</title>
+  <title>🎓 SQL Placement Master Portal - Beginner-to-Advanced Documentation</title>
+  <meta name="description" content="A premium, interactive SQL documentation and placement revision portal covering fundamentals, normalization, aggregations, window functions, and transactions.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="app-container">
-    <!-- Sidebar Index & Controls -->
-    <aside class="sidebar no-print">
-      <h2>🎓 SQL placement Notes</h2>
-      
-      <div class="search-box">
-        <input type="text" id="searchInput" class="search-input" placeholder="Search keywords...">
+<body class="light-mode">
+  <div class="app-layout">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebarMenu">
+      <div class="sidebar-brand">
+        <span class="brand-icon">🎓</span>
+        <div class="brand-text">
+          <h2>SQL Portal</h2>
+          <span class="brand-sub">Placement Prep</span>
+        </div>
+        <button class="mobile-close" id="mobileCloseBtn" aria-label="Close menu">&times;</button>
       </div>
       
-      <div style="margin-bottom: 15px; display: flex; flex-direction: column; gap: 8px;">
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px;">
-          <input type="checkbox" id="selfTestToggle" style="cursor: pointer;">
-          🧠 Self-Test Mode (Blur Answers)
-        </label>
-        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 14px;">
-          <input type="checkbox" id="ruledLineToggle" checked style="cursor: pointer;">
-          📝 Show Ruled Paper Lines
-        </label>
+      <!-- Live Search Box -->
+      <div class="sidebar-search">
+        <div class="search-input-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="searchInput" placeholder="Search keywords..." aria-label="Search SQL topics">
+        </div>
       </div>
-
-      <nav class="module-list" id="moduleNavList">
-        <!-- Dynamic module checklist will load here -->
+      
+      <!-- Dynamic Chapters Tree -->
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">CHAPTERS</div>
+        <ul class="chapters-list" id="chaptersNavList">
+          <!-- Dynamic navigation links load here -->
+        </ul>
       </nav>
       
-      <div class="sidebar-actions">
-        <button class="btn btn-primary" id="printBtn">🖨️ Print to A4 PDF</button>
-        <button class="btn btn-success" id="studyModeBtn">💡 Start Study Session</button>
+      <!-- Footer details in Sidebar -->
+      <div class="sidebar-footer">
+        <div class="footer-version">v1.2.0 • Standard SQL</div>
       </div>
     </aside>
-
-    <!-- Main Notebook display area -->
-    <main class="notebook-container" id="notebookContainer">
-      <!-- Spiral binder rings on desktop (hidden on print) -->
-      <div class="spiral-binder no-print" id="spiralBinder">
-        <!-- Will be filled in JavaScript -->
+    
+    <!-- Mobile Navigation Bar -->
+    <header class="mobile-header">
+      <button class="hamburger-btn" id="mobileHamburgerBtn" aria-label="Open menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="mobile-brand">🎓 SQL Portal</div>
+      <div class="mobile-theme-wrapper">
+        <button class="icon-btn" id="mobileThemeToggle" aria-label="Toggle dark mode">🌓</button>
       </div>
+    </header>
+    
+    <!-- Main Scrollable Panel -->
+    <div class="main-panel">
       
-      <!-- Notebook Pages will be rendered here dynamically -->
-      <div id="pagesWrapper" style="width: 100%; display: flex; flex-direction: column; align-items: center;"></div>
-    </main>
+      <!-- Glassmorphic Global Top Header -->
+      <header class="top-header">
+        <div class="header-breadcrumbs" id="headerBreadcrumbs">
+          <span>Chapters</span> <span class="divider">/</span> <span class="active">SQL Fundamentals</span>
+        </div>
+        
+        <!-- Controls and Toggles -->
+        <div class="header-controls">
+          <!-- Self-Test Mode -->
+          <button class="toggle-control-btn" id="selfTestBtn" title="Blur answer text for interviews">
+            <span class="btn-icon">🧠</span>
+            <span class="btn-text">Self-Test</span>
+          </button>
+          
+          <!-- Revision Mode Toggle -->
+          <button class="toggle-control-btn btn-accent" id="revisionModeBtn" title="Show only concise revision lists, formulas, and cheatsheets">
+            <span class="btn-icon">⚡</span>
+            <span class="btn-text">Revision Mode</span>
+          </button>
+          
+          <div class="control-divider"></div>
+          
+          <!-- Theme Toggle Button -->
+          <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Toggle light/dark mode" title="Toggle dark mode">
+            <span class="toggle-icon sun-icon">☀️</span>
+            <span class="toggle-icon moon-icon">🌙</span>
+          </button>
+        </div>
+      </header>
+      
+      <!-- Container for Content -->
+      <main class="content-container">
+        <article class="topic-article" id="topicArticle">
+          <!-- Dynamically Rendered Topic Content goes here -->
+        </article>
+      </main>
+      
+      <!-- Footer -->
+      <footer class="app-footer">
+        <div class="footer-content">
+          <p>© 2026 SQL Placement Master Portal. All notes optimized for revision and interview prep.</p>
+        </div>
+      </footer>
+      
+    </div>
+    
+    <!-- Right Context Table of Contents -->
+    <aside class="toc-sidebar" id="tocSidebar">
+      <div class="toc-container">
+        <h3>ON THIS PAGE</h3>
+        <ul class="toc-list" id="tocList">
+          <!-- Dynamically generated Table of Contents links -->
+        </ul>
+      </div>
+    </aside>
+    
   </div>
 
+  <!-- Prism.js for syntax highlighting -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+
+  <!-- Note Database and App Logic -->
   <script src="data.js"></script>
   <script src="app.js"></script>
 </body>
